@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!--
+Run: "$HEADLESS" --no-first-run --user-data-dir=<tmp> --allow-file-access-from-files --window-size=1400,1000 --virtual-time-budget=4000 --dump-dom file://$PWD/tools/behavior_test.html | grep -o 'RESULT:[^<]*' | head -1
+-->
 <html lang="en">
 <head><meta charset="utf-8"><title>Behavior test</title></head>
 <body>
@@ -9,6 +12,40 @@
   'use strict';
   var frame = document.getElementById('page');
   var out = document.getElementById('result');
+
+  // Snapshot taken once the observer has fired for the hero, before any click.
+  var heroReady = false;
+  var belowFoldIdle = false;
+
+  // Headless Chrome under virtual time sometimes never renders a frame for the iframe, so the
+  // observer stays silent. Wait for the hero to reveal; if it does not, reload the page and try
+  // again (up to ATTEMPTS times) instead of trusting a fixed delay.
+  var ATTEMPTS = 5;
+  var WAIT_MS = 600;
+  var attempt = 0;
+
+  function waitForObserver(done) {
+    var doc = frame.contentDocument;
+    var started = Date.now();
+    attempt++;
+    (function poll() {
+      var heroBlocks = doc.querySelectorAll('.hero .rv');
+      var ready = heroBlocks.length > 0 && Array.prototype.every.call(heroBlocks, function (el) { return el.classList.contains('in'); });
+      if (!ready && Date.now() - started <= WAIT_MS) {
+        frame.style.marginTop = (Date.now() % 2) + 'px';
+        setTimeout(poll, 50);
+        return;
+      }
+      if (!ready && attempt < ATTEMPTS) {
+        frame.contentWindow.location.reload();
+        return;
+      }
+      heroReady = ready;
+      var all = doc.querySelectorAll('.rv');
+      belowFoldIdle = all.length > 0 && !all[all.length - 1].classList.contains('in');
+      done();
+    })();
+  }
 
   function run() {
     var doc = frame.contentDocument;
@@ -40,10 +77,8 @@
         return attr(tile, 'data-view') === 'month' && attr(monthTab, 'aria-pressed') === 'true' && attr(yearTab, 'aria-pressed') === 'false' &&
           attr(viewM, 'aria-hidden') === 'false' && attr(viewY, 'aria-hidden') === 'true';
       },
-      function () {
-        var heroBlocks = doc.querySelectorAll('.hero .rv');
-        return heroBlocks.length > 0 && Array.prototype.every.call(heroBlocks, function (el) { return el.classList.contains('in'); });
-      }
+      // The observer must have revealed the hero but left the last block (far below the fold) alone.
+      function () { return heroReady && belowFoldIdle; }
     ];
 
     for (var index = 0; index < checks.length; index++) {
@@ -54,7 +89,7 @@
     out.textContent = 'RESULT: PASS ' + checks.length;
   }
 
-  frame.addEventListener('load', function () { setTimeout(run, 300); });
+  frame.addEventListener('load', function () { waitForObserver(run); });
 })();
 </script>
 </body>
