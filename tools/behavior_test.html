@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Behavior test</title></head>
+<body>
+<iframe id="page" src="../index.html" width="1280" height="900"></iframe>
+<pre id="result">RUNNING</pre>
+<script>
+(function () {
+  'use strict';
+  var frame = document.getElementById('page');
+  var out = document.getElementById('result');
+
+  function run() {
+    var doc = frame.contentDocument;
+    var root = doc.documentElement;
+    var seeAll = doc.getElementById('seeAll');
+    var hero = doc.querySelector('.hero .reveal');
+    var card = doc.querySelector('.tile .reveal');
+    var tile = doc.querySelector('.tile[data-view]');
+    var monthTab = tile && tile.querySelector('.seg button[data-view="month"]');
+    var yearTab = tile && tile.querySelector('.seg button[data-view="year"]');
+    var viewM = tile && tile.querySelector('.view.m');
+    var viewY = tile && tile.querySelector('.view.y');
+    var label = function () { return seeAll.querySelector('span').textContent; };
+    var attr = function (el, name) { return el.getAttribute(name); };
+
+    var checks = [
+      function () { return root.classList.contains('js') && !root.classList.contains('full') && attr(seeAll, 'aria-expanded') === 'false' && label() === 'Show full screens'; },
+      function () { seeAll.click(); return root.classList.contains('full') && attr(seeAll, 'aria-expanded') === 'true' && label() === 'Show less'; },
+      function () { seeAll.click(); return !root.classList.contains('full') && attr(seeAll, 'aria-expanded') === 'false' && label() === 'Show full screens'; },
+      function () { hero.click(); return root.classList.contains('full'); },
+      function () { card.click(); return !root.classList.contains('full'); },
+      function () {
+        yearTab.click();
+        return attr(tile, 'data-view') === 'year' && attr(yearTab, 'aria-pressed') === 'true' && attr(monthTab, 'aria-pressed') === 'false' &&
+          attr(viewY, 'aria-hidden') === 'false' && attr(viewM, 'aria-hidden') === 'true';
+      },
+      function () {
+        monthTab.click();
+        return attr(tile, 'data-view') === 'month' && attr(monthTab, 'aria-pressed') === 'true' && attr(yearTab, 'aria-pressed') === 'false' &&
+          attr(viewM, 'aria-hidden') === 'false' && attr(viewY, 'aria-hidden') === 'true';
+      },
+      function () {
+        var heroBlocks = doc.querySelectorAll('.hero .rv');
+        return heroBlocks.length > 0 && Array.prototype.every.call(heroBlocks, function (el) { return el.classList.contains('in'); });
+      }
+    ];
+
+    for (var index = 0; index < checks.length; index++) {
+      var ok = false;
+      try { ok = checks[index](); } catch (error) { ok = false; }
+      if (!ok) { out.textContent = 'RESULT: FAIL ' + (index + 1); return; }
+    }
+    out.textContent = 'RESULT: PASS ' + checks.length;
+  }
+
+  frame.addEventListener('load', function () { setTimeout(run, 300); });
+})();
+</script>
+</body>
+</html>
