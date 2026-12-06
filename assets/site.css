@@ -6,7 +6,8 @@
 :root {
   color-scheme: light dark;
   --bg: #FBF7F5; --card: #FFFFFF; --line: #EBD3DA; --sep: #F0E4E7;
-  --ink: #2D1B22; --ink2: #7A5A63; --mute: #94818A; --accent: #C04A6E;
+  /* mute and accent are darker than the mockup's #94818A / #C04A6E to reach WCAG AA for small text */
+  --ink: #2D1B22; --ink2: #7A5A63; --mute: #7D6A73; --accent: #BF486D;
   --glow: rgba(231, 84, 128, .14);
   --shadow: 0 0 0 1px var(--line), 0 24px 50px rgba(45, 27, 34, .16);
   --iconbg: rgba(192, 74, 110, .10);
