@@ -1,46 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daymio</title>
-  <meta name="description" content="Daymio — the private, on-device period tracker. Your data never leaves your phone.">
-  <style>
-    :root { color-scheme: light dark; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        "Helvetica Neue", Arial, sans-serif;
-      background: #ffffff;
-      color: #111111;
-      line-height: 1.6;
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 64px 24px;
-    }
-    .app-name {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-    .sub { color: #666666; margin: 8px 0 28px; }
-    ul { padding-left: 22px; }
-    li { margin: 8px 0; }
-    a { color: #111111; text-underline-offset: 3px; }
-    @media (prefers-color-scheme: dark) {
-      body { background: #16151a; color: #e7e5ea; }
-      .sub { color: #9b98a3; }
-      a { color: #f0eef4; }
-    }
-  </style>
+  <title>Daymio — private period tracking</title>
+  <meta name="description" content="Daymio is a private period tracker for iPhone and Android. Your records stay on your phone: no account, no ads, no trackers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alinastepanova.github.io/daymio-public/">
+  <meta property="og:title" content="Daymio — private period tracking">
+  <meta property="og:description" content="Daymio is a private period tracker for iPhone and Android. Your records stay on your phone: no account, no ads, no trackers.">
+  <meta property="og:image" content="https://alinastepanova.github.io/daymio-public/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <p class="app-name">Daymio</p>
-  <p class="sub">The private, on-device period tracker. Your data never leaves your phone.</p>
-  <ul>
-    <li><a href="whats-new/">What's new</a></li>
-    <li><a href="privacy/">Privacy Policy</a></li>
-    <li><a href="impressum/">Impressum</a></li>
-  </ul>
+  <header class="top">
+    <div class="wrap">
+      <span class="logo"><svg viewBox="4 2 16 20" aria-hidden="true"><path fill="currentColor" d="M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2C20,10.48 17.33,6.55 12,2z"/></svg>Daymio</span>
+      <a class="pillbtn" href="#get">Get the app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="copy rv">
+          <p class="kicker">Period tracker · iPhone &amp; Android</p>
+          <h1>Period tracking that <em>stays on your phone.</em></h1>
+          <p class="lead">Log your period, symptoms and notes in a quiet space that's yours alone, and see your whole year at a glance.</p>
+          <div class="badges">
+            <a class="badge" href="https://apps.apple.com/app/id6814633025"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/app-store-white.svg"><img src="assets/badges/app-store-black.svg" width="132" height="44" alt="Download on the App Store"></picture></a>
+            <a class="badge gp" href="https://play.google.com/store/apps/details?id=com.avs.daymio"><img src="assets/badges/google-play.png" width="168" height="65" alt="Get it on Google Play"></a>
+          </div>
+        </div>
+        <div class="heroph rv reveal">
+          <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/year.webp"><img src="assets/img/screens/light/year.webp" width="520" height="1131" alt="Daymio's year calendar with period days marked" fetchpriority="high" decoding="async"></picture></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="wrap">
+        <div class="rv">
+          <p class="kicker">Why I built Daymio</p>
+          <h2>Your cycle data <em>isn't for sale.</em></h2>
+          <p class="story">Many period apps share data with advertisers and analytics companies. I wanted a tracker that simply keeps what you log to itself, so I built one.</p>
+          <p class="sig"><b>Alina Stepanova</b>, who designs and builds Daymio · <a href="https://www.linkedin.com/in/REPLACE">LinkedIn</a></p>
+          <p class="src">Source: <a href="https://www.cam.ac.uk/research/news/menstrual-tracking-app-data-is-a-gold-mine-for-advertisers-that-risks-womens-safety-report">University of Cambridge, 2025</a></p>
+        </div>
+        <ul class="adv">
+          <li class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.3h2"/></svg></div><strong>No cloud</strong><span>Your records are saved on your phone only, never on a server.</span></li>
+          <li class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path d="M3.5 3.5l17 17"/></svg></div><strong>No ads, no trackers</strong><span>No analytics, nothing watching how you use the app.</span></li>
+          <li class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c1.2-3.6 3.9-5.2 7-5.2s5.8 1.6 7 5.2"/><path d="M3.5 3.5l17 17"/></svg></div><strong>No account</strong><span>No email, no password. Open it and start.</span></li>
+          <li class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div><strong>Nothing to sell</strong><span>I never see what you log, so there's nothing to sell.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="three">
+      <div class="wrap">
+        <div class="tile rv">
+          <div class="txt"><h2>Log a day in seconds</h2><p>Flow, symptoms and a private note. That's it.</p></div>
+          <div class="frame reveal">
+            <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/log.webp"><img src="assets/img/screens/light/log.webp" width="520" height="1131" alt="Logging a day: flow, symptoms and a note" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </div>
+        <div class="tile rv" data-view="month">
+          <div class="txt">
+            <h2>Spot your patterns</h2><p>Monthly and yearly statistics, made from your own records.</p>
+            <div class="seg js-only" role="group" aria-label="Statistics period"><button data-view="month" aria-pressed="true">Month</button><button data-view="year" aria-pressed="false">Year</button></div>
+          </div>
+          <div class="frame reveal">
+            <div class="shot">
+              <div class="view m" aria-hidden="false"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/month-stats.webp"><img src="assets/img/screens/light/month-stats.webp" width="520" height="1131" alt="Monthly statistics" loading="lazy" decoding="async"></picture></div>
+              <div class="view y" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/year-stats.webp"><img src="assets/img/screens/light/year-stats.webp" width="520" height="1131" alt="Yearly statistics" loading="lazy" decoding="async"></picture></div>
+            </div>
+          </div>
+        </div>
+        <div class="tile rv">
+          <div class="txt"><h2>Keep a cycle diary</h2><p>Every note in one quiet timeline, filtered by year.</p></div>
+          <div class="frame reveal">
+            <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/notes.webp"><img src="assets/img/screens/light/notes.webp" width="520" height="1131" alt="All notes in one timeline" loading="lazy" decoding="async"></picture></div>
+          </div>
+        </div>
+      </div>
+      <div class="seeall"><button id="seeAll" class="ghostbtn js-only" aria-expanded="false"><span>Show full screens</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    </section>
+  </main>
+
+  <footer id="get">
+    <div class="wrap">
+      <div class="getrow">
+        <h2>Free on iPhone and Android.</h2>
+        <div class="badges">
+          <a class="badge" href="https://apps.apple.com/app/id6814633025"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/app-store-white.svg"><img src="assets/badges/app-store-black.svg" width="132" height="44" alt="Download on the App Store"></picture></a>
+          <a class="badge gp" href="https://play.google.com/store/apps/details?id=com.avs.daymio"><img src="assets/badges/google-play.png" width="168" height="65" alt="Get it on Google Play"></a>
+        </div>
+      </div>
+      <div class="fine">
+        <span>© 2026 Alina Stepanova</span>
+        <nav class="links" aria-label="Site"><a href="privacy/">Privacy Policy</a><a href="whats-new/">What's new</a><a href="delete-data/">Delete data</a><a href="impressum/">Impressum</a><a href="mailto:alina.stepanova.work@gmail.com">Contact</a></nav>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
