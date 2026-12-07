@@ -34,6 +34,8 @@ def write_site(root, page=None, css="body{margin:0}", files=None):
     (root / "assets").mkdir(exist_ok=True)
     (root / "index.html").write_text(page if page is not None else good_page())
     (root / "style.css").write_text(css)
+    (root / "privacy").mkdir(exist_ok=True)
+    (root / "privacy" / "index.html").write_text("<!doctype html>")
     for name in ("assets/og.png", "assets/icon.png"):
         (root / name).write_bytes(b"x")
     for name, size in (files or {}).items():
@@ -104,6 +106,22 @@ class CheckPageTest(unittest.TestCase):
     def test_fragment_link_is_fine(self):
         page = good_page(extra_body='<a href="#get">x</a>')
         self.assertEqual(self.problems(page=page), [])
+
+    def test_head_resource_hints_must_exist(self):
+        for rel in ("preconnect", "dns-prefetch", "prefetch", "modulepreload", "manifest"):
+            with self.subTest(rel):
+                page = good_page(extra_head=f'<link rel="{rel}" href="assets/none.js">')
+                found = [p for p in self.problems(page=page) if "missing" in p]
+                self.assertEqual(len(found), 1, found)
+
+    def test_local_link_must_resolve(self):
+        page = good_page(extra_body='<a href="whats-new/">x</a>')
+        found = [p for p in self.problems(page=page) if "missing" in p]
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("whats-new/", found[0])
+
+    def test_local_link_to_directory_with_index_passes(self):
+        self.assertEqual(self.problems(page=good_page(extra_body='<a href="privacy/">x</a>')), [])
 
     def test_required_text_missing_fails(self):
         item = "No cloud"

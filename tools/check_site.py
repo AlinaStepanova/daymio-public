@@ -30,7 +30,7 @@ REQUIRED_TEXT = [
     "https://www.cam.ac.uk/research/news/menstrual-tracking-app-data-is-a-gold-mine-for-advertisers-that-risks-womens-safety-report",
 ]
 
-LINK_RELS = {"stylesheet", "icon", "apple-touch-icon", "preload"}
+LINK_RELS = {"stylesheet", "icon", "apple-touch-icon", "preload", "preconnect", "dns-prefetch", "prefetch", "modulepreload", "manifest"}
 CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")]+?)['\"]?\s*\)")
 
 
@@ -136,6 +136,20 @@ def check_references(base_dir, refs, source, problems):
     return found
 
 
+def check_local_links(base_dir, hrefs, source, problems):
+    """Relative <a href> targets must be a file or a directory with an index.html."""
+    for value in hrefs:
+        if not value or value.startswith(("#", "mailto:", "tel:", "data:")) or is_external(value):
+            continue
+        link_path = urlsplit(value).path
+        if not link_path:
+            continue
+        path = base_dir / link_path
+        if path.is_file() or (path.is_dir() and (path / "index.html").is_file()):
+            continue
+        problems.append(f"missing: link {value} (in {source})")
+
+
 def check_head(parser, root, problems):
     if parser.lang != "en":
         problems.append('head: <html lang="en"> is missing')
@@ -223,6 +237,7 @@ def check_page(root, page="index.html"):
         if href == "#" or "REPLACE" in href:
             problems.append(f"placeholder: href={href!r}")
 
+    check_local_links(page_path.parent, parser.hrefs, page, problems)
     check_head(parser, root, problems)
     check_images(parser, problems)
     check_text(source, problems)
