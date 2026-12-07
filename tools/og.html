@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Daymio preview image</title>
+<style>
+  @font-face { font-family: Inter; font-weight: 400; src: url("../assets/fonts/inter-400.woff2") format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 700; src: url("../assets/fonts/inter-700.woff2") format("woff2"); }
+  @font-face { font-family: Inter; font-weight: 700; font-style: italic; src: url("../assets/fonts/inter-700-italic.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #171114; color: #F7EBEF; font-family: Inter, sans-serif;
+         /* same glow as the page hero, anchored behind the phone */
+         background-image: radial-gradient(55% 75% at 78% 100%, rgba(234,127,162,.22), transparent 70%); }
+  .brand { position: absolute; left: 80px; top: 64px; display: flex; align-items: center; gap: 14px; font-size: 34px; font-weight: 700; font-style: italic; }
+  .drop { width: 26px; height: 34px; background: #EA7FA2; clip-path: path('M13 0 C13 0 26 14.7 26 21.7 A13 13 0 0 1 0 21.7 C0 14.7 13 0 13 0Z'); }
+  h1 { position: absolute; left: 80px; top: 190px; width: 600px; font-size: 76px; line-height: 1.04; font-weight: 700; font-style: italic; letter-spacing: -1.5px; }
+  h1 em { color: #EA7FA2; }
+  .lead { position: absolute; left: 80px; bottom: 64px; font-size: 28px; color: #D1BDC4; }
+  .shot { position: absolute; right: 120px; top: 90px; width: 330px; overflow: hidden; border-radius: 14% 14% 0 0 / 6.4% 6.4% 0 0;
+          box-shadow: 0 0 0 1px #4D3940, 0 0 60px rgba(234,127,162,.18), 0 24px 60px rgba(0,0,0,.5); }
+  .shot img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="brand"><span class="drop"></span>Daymio</div>
+  <h1>Period tracking that <em>stays on your phone.</em></h1>
+  <p class="lead">Private period tracker for iPhone &amp; Android</p>
+  <div class="shot"><img src="../assets/img/screens/dark/year.webp" alt=""></div>
+</body>
+</html>
