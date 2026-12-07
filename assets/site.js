@@ -27,8 +27,8 @@
     seeAll.querySelector('span').textContent = open ? 'Show less' : 'Show full screens';
   }
   if (seeAll) seeAll.addEventListener('click', toggleFull);
-  document.querySelectorAll('.reveal').forEach(function (frame) {
-    frame.addEventListener('click', toggleFull);
+  document.querySelectorAll('.reveal .shot').forEach(function (shot) {
+    shot.addEventListener('click', toggleFull);
   });
 
   // Month / Year switch inside a card.

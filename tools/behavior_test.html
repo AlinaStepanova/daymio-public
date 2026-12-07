@@ -3,7 +3,7 @@
 Run: "$HEADLESS" --no-first-run --user-data-dir=<tmp> --allow-file-access-from-files --window-size=1400,1000 --virtual-time-budget=4000 --dump-dom file://$PWD/tools/behavior_test.html | grep -o 'RESULT:[^<]*' | head -1
 -->
 <html lang="en">
-<head><meta charset="utf-8"><title>Behavior test</title></head>
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Behavior test</title></head>
 <body>
 <iframe id="page" src="../index.html" width="1280" height="900"></iframe>
 <pre id="result">RUNNING</pre>
@@ -51,8 +51,8 @@ Run: "$HEADLESS" --no-first-run --user-data-dir=<tmp> --allow-file-access-from-f
     var doc = frame.contentDocument;
     var root = doc.documentElement;
     var seeAll = doc.getElementById('seeAll');
-    var hero = doc.querySelector('.hero .reveal');
-    var card = doc.querySelector('.tile .reveal');
+    var hero = doc.querySelector('.hero .reveal .shot');
+    var card = doc.querySelector('.tile .reveal .shot');
     var tile = doc.querySelector('.tile[data-view]');
     var monthTab = tile && tile.querySelector('.seg button[data-view="month"]');
     var yearTab = tile && tile.querySelector('.seg button[data-view="year"]');
