@@ -53,12 +53,15 @@ h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; l
 .badge, .badge picture, .badge img { display: block; }
 /* trim the transparent padding built into Google's artwork so both badges line up at 44 px */
 .badge.gp img { margin: calc(65px * -41 / 250); }
-.heroph { overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
+/* clipped at the top and bottom only, so the shadows of the two phones are not cut at the sides; older browsers keep hidden */
+.heroph { overflow: hidden; overflow: visible clip; display: flex; justify-content: center; align-items: flex-start; }
 
 /* phone screenshot: rounded top, rises out of the bottom edge of its block, ~78% visible */
 .shot { position: relative; overflow: hidden; aspect-ratio: 1206 / 2622; border-radius: 14% 14% 0 0 / 6.4% 6.4% 0 0; box-shadow: var(--shadow); flex: none; }
 .shot picture, .shot img { display: block; width: 100%; height: auto; }
 .heroph .shot { width: 260px; margin-top: 8px; margin-bottom: -124px; }
+/* the month view sits behind the year calendar: smaller, lower and to its left, ending on the same line */
+.heroph .shot.back { order: -1; width: 224px; margin: 40px -100px -78px 0; }
 
 /* why: the problem, then the advantages */
 .why { border-top: 1px solid var(--sep); padding: 72px 0; }
@@ -151,6 +154,7 @@ footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
   h1 { font-size: 36px; }
   .lead, .story { font-size: 16px; }
   .heroph .shot { width: 230px; margin-bottom: -110px; }
+  .heroph .shot.back { width: 198px; margin: 36px -90px -68px 0; }
   .why { padding: 48px 0; }
   .why .wrap { grid-template-columns: 1fr; gap: 28px; }
   .why h2 { font-size: 30px; }
