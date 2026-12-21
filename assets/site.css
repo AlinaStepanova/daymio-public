@@ -37,6 +37,10 @@ em { font-style: inherit; color: var(--accent); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-style: italic; font-size: 19px; }
 .logo svg { width: 15px; height: 19px; color: var(--accent); flex: none; }
+.topnav { display: flex; align-items: center; gap: 22px; }
+/* the privacy policy is the proof behind the page, so it is one tap away from the top; padding makes a 44 px tall hit area */
+.toplink { font-size: 14px; font-weight: 600; color: var(--ink2); padding: 14px 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+@media (hover: hover) { .toplink:hover { color: var(--ink); text-decoration-color: var(--accent); } }
 .pillbtn { background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; }
 
 /* hero; glow size and position match the mockup at 1040 and 390 px and stay by the phone on wider screens.
@@ -46,9 +50,10 @@ em { font-style: inherit; color: var(--accent); }
 /* min-height equals the closed phone block (8px top margin + screen - 124px hidden), with the copy at its bottom;
    opening the screenshots then grows only the phone and the copy stays put */
 .hero .copy { padding-bottom: 72px; min-height: calc(260px * 2622 / 1206 - 116px); display: flex; flex-direction: column; justify-content: flex-end; }
-.kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
 h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; letter-spacing: -.6px; margin: 0; }
 .lead { color: var(--ink2); font-size: 17px; line-height: 1.55; margin: 18px 0 28px; max-width: 440px; }
+/* no single word left alone on a paragraph's last line */
+.lead, .story, .sig, .tile p { text-wrap: pretty; }
 .badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .badge, .badge picture, .badge img { display: block; }
 /* trim the transparent padding built into Google's artwork so both badges line up at 44 px */
@@ -79,10 +84,15 @@ h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; l
 .adv svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .adv strong { display: block; font-size: 16px; margin-bottom: 4px; }
 .adv span { color: var(--ink2); font-size: 14px; line-height: 1.45; }
+.note, .medical { color: var(--mute); font-size: 13px; line-height: 1.5; text-wrap: pretty; }
+.note { margin: 16px 0 0; }
+.note a { color: var(--ink2); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
 /* three screens */
 .three { border-top: 1px solid var(--sep); padding: 64px 0; }
 .three .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+/* while some tiles are open and others closed, each keeps its own height instead of stretching to the tallest */
+.three .wrap:has(.reveal.open):has(.reveal:not(.open)) { align-items: start; }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
 .tile .txt { padding: 24px 24px 20px; }
 .tile h2 { margin: 0 0 6px; font-size: 19px; font-weight: 700; font-style: italic; letter-spacing: -.2px; }
@@ -93,7 +103,8 @@ h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; l
 
 /* Month / Year switch: secondary, small text tabs */
 .seg { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; }
-.seg button { font: inherit; font-size: 12.5px; font-weight: 400; border: 0; background: transparent; color: var(--mute); padding: 2px 0; cursor: pointer;
+/* the padding makes a 44 px tall hit area; the negative margin keeps the words where they were */
+.seg button { font: inherit; font-size: 14px; font-weight: 400; border: 0; background: transparent; color: var(--mute); padding: 14px 0; margin: -12px 0; cursor: pointer;
   text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
 @media (hover: hover) { .seg button:hover { color: var(--ink2); } }
 .seg button[aria-pressed="true"] { color: var(--ink2); font-weight: 600; text-decoration-color: var(--accent); }
@@ -104,18 +115,32 @@ h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; l
 [data-view="year"] .view.y { opacity: 1; }
 [data-view="year"] .view.m { opacity: 0; }
 
-/* full screens: the button or a tap on a screenshot shows every screenshot whole */
+/* full screens: the button opens the three tiles; a tap on a screenshot opens only its own frame */
 .js .reveal .shot { cursor: pointer; }
 .reveal { transition: padding-bottom .7s var(--ease); }
-.reveal .shot { transition: margin-bottom .7s var(--ease), border-radius .7s var(--ease); }
-.full .reveal { padding-bottom: 28px; }
-.full .reveal .shot { margin-bottom: 0; border-radius: 14% / 6.4%; }
+.reveal .shot { transition: margin-bottom .7s var(--ease), border-radius .7s var(--ease), width .7s var(--ease); }
+/* opened frames leave room under the phone for the round open/close button */
+.reveal { position: relative; }
+.reveal.open { padding-bottom: 64px; }
+.reveal.open .shot { margin-bottom: 0; border-radius: 14% / 6.4%; }
+/* an opened tile also shows its screen larger, so the app's text can be read */
+.tile .reveal.open .shot { width: 92%; }
+/* the round button at the crop edge says the screen goes on, and opens it by keyboard too (added by site.js) */
+.more { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s; }
+/* a 46 px hit area around the 36 px circle */
+.more::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+@media (hover: hover) { .more:hover { border-color: var(--accent); } }
+.more svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
+.more[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* in the hero the button sits under the front phone, which is right of centre by half of (back phone width - overlap) */
+.heroph .more { left: calc(50% + 62px); }
 .seeall { display: flex; justify-content: center; }
 .ghostbtn { margin-top: 24px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink2); background: transparent; border: 1px solid var(--line);
   border-radius: 999px; padding: 8px 14px 8px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color .2s, border-color .2s; }
 @media (hover: hover) { .ghostbtn:hover { color: var(--ink); border-color: var(--accent); } }
 .ghostbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .4s var(--ease); }
-.full .ghostbtn svg { transform: rotate(180deg); }
+.ghostbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .no-js .js-only { display: none; }
 
 /* footer */
@@ -125,7 +150,8 @@ footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
 .fine { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; color: var(--mute); font-size: 13px; padding-top: 20px; border-top: 1px solid var(--sep); }
 /* wrap between links on narrow screens, never inside one */
 .links { display: flex; flex-wrap: wrap; }
-.links a { white-space: nowrap; }
+.links a { white-space: nowrap; padding: 14px 0; margin: -14px 0; }
+.medical { margin: 0; padding-bottom: 20px; max-width: 640px; }
 @media (hover: hover) { .fine a:hover { color: var(--ink); } }
 .links a + a::before { content: "·"; content: "·" / ""; margin: 0 8px; color: var(--mute); }
 
@@ -138,23 +164,28 @@ footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
 .adv .card:nth-child(2) { --d: 80ms; }
 .adv .card:nth-child(3) { --d: 160ms; }
 .adv .card:nth-child(4) { --d: 240ms; }
+.facts .note { --d: 320ms; }
 .tile:nth-child(2) { --d: 90ms; }
 .tile:nth-child(3) { --d: 180ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .rv { opacity: 1; transform: none; }
-  .js .rv, .js .rv.reveal, .reveal, .reveal .shot, .view, .seg button, .ghostbtn, .ghostbtn svg { transition: none; }
+  .js .rv, .js .rv.reveal, .reveal, .reveal .shot, .view, .seg button, .ghostbtn, .ghostbtn svg, .more svg, .toplink { transition: none; }
 }
 
 /* phone width */
 @media (max-width: 720px) {
   .wrap { padding: 0 20px; }
-  .hero .wrap { grid-template-columns: 1fr; padding-top: 32px; gap: 8px; }
+  .topnav { gap: 16px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 32px; gap: 8px; }
   .hero .copy { padding-bottom: 8px; min-height: 0; }
   h1 { font-size: 36px; }
   .lead, .story { font-size: 16px; }
-  .heroph .shot { width: 230px; margin-bottom: -110px; }
-  .heroph .shot.back { width: 198px; margin: 36px -90px -68px 0; }
+  /* both phones scale with the screen below 390 px, so the pair never makes the page scroll sideways (338 px wide at 390) */
+  .heroph { --f: min(230px, 59vw); }
+  .heroph .shot { width: var(--f); margin-bottom: calc(var(--f) * -.478); }
+  .heroph .shot.back { width: calc(var(--f) * .861); margin: calc(var(--f) * .157) calc(var(--f) * -.391) calc(var(--f) * -.296) 0; }
+  .heroph .more { left: calc(50% + var(--f) * .235); }
   .why { padding: 48px 0; }
   .why .wrap { grid-template-columns: 1fr; gap: 28px; }
   .why h2 { font-size: 30px; }
@@ -168,6 +199,7 @@ footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
   .tile .shot { width: 62%; margin-bottom: -29.7%; }
   .getrow h2 { font-size: 24px; }
   .fine { flex-direction: column; }
-  .links { gap: 6px 18px; }
+  .links { gap: 0 18px; }
+  .links a { margin: 0; }
   .links a + a::before { content: none; }
 }
