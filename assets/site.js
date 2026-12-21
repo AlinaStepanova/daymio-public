@@ -16,8 +16,8 @@
     blocks.forEach(function (block) { block.classList.add('in'); });
   }
 
-  // Full screens. The hero phones are cropped: a round button on the crop edge, outside the clipped
-  // frame, opens or closes them (by pointer or keyboard), and so does a tap on a phone.
+  // Full screens. The hero phones and each timeline phone are cropped: a round button on the crop edge,
+  // outside the clipped frame, opens or closes that frame only (by pointer or keyboard), and so does a tap on a phone.
   var chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
   function setOpen(frame, open) {
