@@ -112,7 +112,7 @@ h1, h2, h3 { text-wrap: balance; }
 .details { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--sep); }
 .details li { padding: 10px 0; border-bottom: 1px solid var(--sep); color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
 .step .seg { margin-top: 18px; }
-/* the phone rises out of the step's bottom line, about two thirds of the screen showing */
+/* the phone rises out of the step's bottom line, about two thirds of the screen showing; it opens to the whole screen */
 .step .phone { --w: 300px; align-self: end; display: flex; justify-content: center; overflow: hidden; }
 .step .shot { width: var(--w); margin-bottom: calc(var(--w) * -.72); }
 /* Phones are cut only at the bottom edge they rise out of. clip-path, not overflow, so their shadow and
@@ -136,7 +136,7 @@ h1, h2, h3 { text-wrap: balance; }
 [data-view="year"] .view.y { opacity: 1; }
 [data-view="year"] .view.m { opacity: 0; }
 
-/* the hero phones open to full screens, by a tap on a phone or on the round button */
+/* the cropped phones (the hero and each timeline step) open to full screens, by a tap on a phone or on the round button */
 .js .reveal .shot { cursor: pointer; }
 .reveal { transition: padding-bottom .7s var(--ease); }
 .reveal .shot { transition: margin-bottom .7s var(--ease), border-radius .7s var(--ease), width .7s var(--ease); }
@@ -144,15 +144,18 @@ h1, h2, h3 { text-wrap: balance; }
 .herostage { position: relative; }
 .reveal.open { padding-bottom: 28px; }
 .reveal.open .shot { margin-bottom: 0; border-radius: 14% / 6.4%; }
-/* the round button sits on the hero's bottom edge, centred under the two phones: it says the screens go on,
-   and opens them by keyboard too (added by site.js) */
-.more { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; padding: 0; border-radius: 50%;
+/* the round button sits on the line the phones rise out of, outside their clipped frame: in the hero centred under the
+   two phones, in a timeline step centred under its phone. It says the screen goes on, and opens it by keyboard too
+   (added by site.js) */
+.more { position: absolute; z-index: 1; bottom: -18px; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; padding: 0; border-radius: 50%;
   border: 1px solid var(--line); background: var(--card); color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s; }
 /* a 46 px hit area around the 36 px circle */
 .more::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 @media (hover: hover) { .more:hover { border-color: var(--accent); } }
 .more svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
 .more[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* the phone column is the last 300px of the step */
+.step .more { left: calc(100% - 150px); }
 .no-js .js-only { display: none; }
 
 /* footer */
@@ -215,6 +218,8 @@ footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
   .step h3 { font-size: 20px; }
   .step p { font-size: 16px; }
   .step .phone { --w: min(280px, 100%); }
+  /* one column: the phone is centred in the step, right of its 28px rail */
+  .step .more { left: calc(50% + 14px); }
   .getrow h2 { font-size: 24px; }
   .fine { flex-direction: column; }
   .links { gap: 0 18px; }

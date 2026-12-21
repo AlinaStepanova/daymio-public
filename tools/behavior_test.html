@@ -56,6 +56,11 @@ Run: "$HEADLESS" --no-first-run --user-data-dir=<tmp> --allow-file-access-from-f
     var isOpen = function (el) { return el.classList.contains('open'); };
     var attr = function (el, name) { return el.getAttribute(name); };
     var synced = function () { return (attr(more, 'aria-expanded') === 'true') === isOpen(heroFrame); };
+    var stepFrames = doc.querySelectorAll('.step .reveal');
+    var stepButtons = doc.querySelectorAll('.step .more');
+    var logFrame = stepFrames[0], logMore = stepButtons[0];
+    var notesFrame = stepFrames[2], notesMore = stepButtons[2];
+    var openCount = function () { return doc.querySelectorAll('.reveal.open').length; };
     var step = doc.querySelector('.step[data-view]');
     var monthTab = step && step.querySelector('.seg button[data-view="month"]');
     var yearTab = step && step.querySelector('.seg button[data-view="year"]');
@@ -78,6 +83,24 @@ Run: "$HEADLESS" --no-first-run --user-data-dir=<tmp> --allow-file-access-from-f
       // a tap on a phone does the same, and the button follows
       function () { hero.click(); return isOpen(heroFrame) && synced(); },
       function () { hero.click(); return !isOpen(heroFrame) && synced(); },
+      // each timeline step gets its own button, which opens only its own screen
+      function () {
+        if (stepFrames.length !== 3 || stepButtons.length !== 3) return false;
+        for (var i = 0; i < 3; i++) {
+          if (stepButtons[i].tagName !== 'BUTTON' || attr(stepButtons[i], 'aria-controls') !== stepFrames[i].id ||
+              attr(stepButtons[i], 'aria-expanded') !== 'false' || stepButtons[i].closest('.step') !== stepFrames[i].closest('.step')) return false;
+        }
+        return attr(logMore, 'aria-label') === 'Show the whole log screen';
+      },
+      function () {
+        logMore.click();
+        return isOpen(logFrame) && openCount() === 1 && attr(logMore, 'aria-expanded') === 'true' &&
+          attr(logMore, 'aria-label') === 'Show less of the log screen' && attr(more, 'aria-expanded') === 'false';
+      },
+      function () { logMore.click(); return !isOpen(logFrame) && openCount() === 0 && attr(logMore, 'aria-expanded') === 'false'; },
+      // a tap on a timeline phone opens it too, and its button follows
+      function () { notesFrame.querySelector('.shot').click(); return isOpen(notesFrame) && openCount() === 1 && attr(notesMore, 'aria-expanded') === 'true'; },
+      function () { notesFrame.querySelector('.shot').click(); return !isOpen(notesFrame) && attr(notesMore, 'aria-expanded') === 'false'; },
       function () {
         yearTab.click();
         return attr(step, 'data-view') === 'year' && attr(yearTab, 'aria-pressed') === 'true' && attr(monthTab, 'aria-pressed') === 'false' &&
