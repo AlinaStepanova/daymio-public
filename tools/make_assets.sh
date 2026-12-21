@@ -29,7 +29,7 @@ cp "$APP/assets/fonts/Inter/OFL.txt" "$SITE/assets/fonts/OFL.txt"
 # 520 px wide is 2x the largest display width of the phone mockups
 for theme in light dark; do
   mkdir -p "$SITE/assets/img/screens/$theme"
-  for name in year log month-stats year-stats notes; do
+  for name in year month log month-stats year-stats notes; do
     cwebp -quiet -q 82 -resize 520 0 \
       "$APP/docs/screenshots/$theme/$name.png" \
       -o "$SITE/assets/img/screens/$theme/$name.webp"
