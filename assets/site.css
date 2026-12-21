@@ -114,7 +114,12 @@ h1, h2, h3 { text-wrap: balance; }
 .step .seg { margin-top: 18px; }
 /* the phone rises out of the step's bottom line, about two thirds of the screen showing */
 .step .phone { --w: 300px; align-self: end; display: flex; justify-content: center; overflow: hidden; }
-.step .shot { width: var(--w); margin-bottom: calc(var(--w) * -.72); }
+/* How much of each screen shows. Every cut falls in an empty gap of its screenshot (the shots are 520 x 1131,
+   so a shot is 2.175 widths tall): 92% keeps the symptom pair on Patterns and a whole entry on the diary;
+   the log screen stops under the last row of symptoms, above the Save button. */
+.step { --show: .92; }
+.step.log { --show: .863; }
+.step .shot { width: var(--w); margin-bottom: calc(var(--w) * -2.175 * (1 - var(--show))); }
 /* Phones are cut only at the bottom edge they rise out of. clip-path, not overflow, so their shadow and
    (in dark mode) their pink glow fade out naturally above and beside them instead of stopping at a hard line.
    Browsers without clip-path keep overflow: hidden. */
