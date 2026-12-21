@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-TITLE = "Daymio — private period tracking"
+TITLE = "Daymio — private period tracker"
 SITE_URL = "https://alinastepanova.github.io/daymio-public/"
 BUDGET = 1_000_000
 REQUIRED_TEXT = [
