@@ -1,4 +1,6 @@
 @font-face { font-family: Inter; src: url(fonts/inter-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+/* Cyrillic letters (the language names in the footer): downloaded only when a page shows them */
+@font-face { font-family: Inter; src: url(fonts/inter-400-cyrillic.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0400-045F, U+0490-0491; }
 @font-face { font-family: Inter; src: url(fonts/inter-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: Inter; src: url(fonts/inter-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: Inter; src: url(fonts/inter-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
@@ -41,7 +43,9 @@ em { font-style: inherit; color: var(--accent); }
 /* the privacy policy is the proof behind the page, so it is one tap away from the top; padding makes a 44 px tall hit area */
 .toplink { font-size: 14px; font-weight: 600; color: var(--ink2); padding: 14px 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
 @media (hover: hover) { .toplink:hover { color: var(--ink); text-decoration-color: var(--accent); } }
-.pillbtn { background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+.pillbtn { position: relative; background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+/* 33 px to see, 45 px to tap */
+.pillbtn::after { content: ""; position: absolute; inset: -6px 0; }
 
 /* hero; glow size and position match the mockup at 1040 and 390 px and stay by the phone on wider screens.
    vw, not %, in the size: Chromium drops a radial size that mixes % and px in min(). */
@@ -53,7 +57,9 @@ em { font-style: inherit; color: var(--accent); }
 h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; letter-spacing: -.6px; margin: 0; }
 .lead { color: var(--ink2); font-size: 17px; line-height: 1.55; margin: 18px 0 28px; max-width: 440px; }
 /* no single word left alone on a paragraph's last line */
-.lead, .story, .sig, .tile p { text-wrap: pretty; }
+.lead, .story, .sig, .step p, .details li { text-wrap: pretty; }
+/* headings split into even lines instead of leaving one word alone */
+h1, h2, h3 { text-wrap: balance; }
 .badges { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .badge, .badge picture, .badge img { display: block; }
 /* trim the transparent padding built into Google's artwork so both badges line up at 44 px */
@@ -71,7 +77,7 @@ h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; l
 /* why: the problem, then the advantages */
 .why { border-top: 1px solid var(--sep); padding: 72px 0; }
 .why .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
-.why h2 { font-size: 40px; line-height: 1.06; font-style: italic; font-weight: 700; letter-spacing: -.5px; margin: 0 0 18px; }
+.why h2, .days h2 { font-size: 40px; line-height: 1.06; font-style: italic; font-weight: 700; letter-spacing: -.5px; margin: 0 0 18px; }
 .story { color: var(--ink2); font-size: 17px; line-height: 1.6; margin: 0 0 20px; }
 .sig { font-size: 14.5px; color: var(--ink2); margin: 0; }
 .sig b { color: var(--ink); }
@@ -88,18 +94,27 @@ h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; l
 .note { margin: 16px 0 0; }
 .note a { color: var(--ink2); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
-/* three screens */
-.three { border-top: 1px solid var(--sep); padding: 64px 0; }
-.three .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-/* while some tiles are open and others closed, each keeps its own height instead of stretching to the tallest */
-.three .wrap:has(.reveal.open):has(.reveal:not(.open)) { align-items: start; }
-.tile { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-.tile .txt { padding: 24px 24px 20px; }
-.tile h2 { margin: 0 0 6px; font-size: 19px; font-weight: 700; font-style: italic; letter-spacing: -.2px; }
-.tile p { margin: 0; color: var(--ink2); font-size: 14.5px; line-height: 1.5; }
-.tile .frame { overflow: hidden; display: flex; justify-content: center; align-items: flex-start; margin-top: auto; }
-/* the negative margin (a share of the frame width) hides the lower ~22% of the screen */
-.tile .shot { width: 72%; margin-bottom: -34.4%; }
+
+/* a day, a month, a year: the app's own notes timeline (a thin line with rose dots) carries three steps,
+   each with its screen at a size where the app's text can be read */
+.days { border-top: 1px solid var(--sep); padding-top: 72px; }
+.days h2 { margin: 0; }
+.steps { list-style: none; margin: 0; padding: 0; position: relative; }
+/* the line starts at the first dot and runs down to the footer's edge */
+.steps::before { content: ""; position: absolute; left: 4px; top: 62px; bottom: 0; width: 1px; background: var(--line); }
+.step { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; padding: 48px 0 0 40px; border-bottom: 1px solid var(--sep); }
+.step:last-child { border-bottom: 0; }
+/* a rose dot beside each heading, ringed in the page colour so the line stops short of it */
+.step::before { content: ""; position: absolute; left: 0; top: 58px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg); }
+.step .txt { padding-bottom: 48px; max-width: 420px; }
+.step h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; font-style: italic; font-weight: 700; letter-spacing: -.3px; }
+.step p { margin: 0; color: var(--ink2); font-size: 17px; line-height: 1.55; }
+.details { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--sep); }
+.details li { padding: 10px 0; border-bottom: 1px solid var(--sep); color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
+.step .seg { margin-top: 18px; }
+/* the phone rises out of the step's bottom line, about two thirds of the screen showing; clipped top and bottom only, so its shadow shows at the sides */
+.step .phone { --w: 300px; align-self: end; display: flex; justify-content: center; overflow: hidden; overflow: visible clip; }
+.step .shot { width: var(--w); margin-bottom: calc(var(--w) * -.72); }
 
 /* Month / Year switch: secondary, small text tabs */
 .seg { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; }
@@ -115,62 +130,54 @@ h1 { font-size: 50px; line-height: 1.04; font-style: italic; font-weight: 700; l
 [data-view="year"] .view.y { opacity: 1; }
 [data-view="year"] .view.m { opacity: 0; }
 
-/* full screens: the button opens the three tiles; a tap on a screenshot opens only its own frame */
+/* the hero phones open to full screens, by a tap on a phone or on the round button */
 .js .reveal .shot { cursor: pointer; }
 .reveal { transition: padding-bottom .7s var(--ease); }
 .reveal .shot { transition: margin-bottom .7s var(--ease), border-radius .7s var(--ease), width .7s var(--ease); }
-/* opened frames leave room under the phone for the round open/close button */
-.reveal { position: relative; }
-.reveal.open { padding-bottom: 64px; }
+/* the stage holds the cropped phones and, on their bottom edge, the round open/close button */
+.herostage { position: relative; }
+.reveal.open { padding-bottom: 28px; }
 .reveal.open .shot { margin-bottom: 0; border-radius: 14% / 6.4%; }
-/* an opened tile also shows its screen larger, so the app's text can be read */
-.tile .reveal.open .shot { width: 92%; }
-/* the round button at the crop edge says the screen goes on, and opens it by keyboard too (added by site.js) */
-.more { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; padding: 0; border-radius: 50%;
+/* the round button sits on the hero's bottom edge, centred under the two phones: it says the screens go on,
+   and opens them by keyboard too (added by site.js) */
+.more { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; padding: 0; border-radius: 50%;
   border: 1px solid var(--line); background: var(--card); color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s; }
 /* a 46 px hit area around the 36 px circle */
 .more::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 @media (hover: hover) { .more:hover { border-color: var(--accent); } }
 .more svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--ease); }
 .more[aria-expanded="true"] svg { transform: rotate(180deg); }
-/* in the hero the button sits under the front phone, which is right of centre by half of (back phone width - overlap) */
-.heroph .more { left: calc(50% + 62px); }
-.seeall { display: flex; justify-content: center; }
-.ghostbtn { margin-top: 24px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink2); background: transparent; border: 1px solid var(--line);
-  border-radius: 999px; padding: 8px 14px 8px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color .2s, border-color .2s; }
-@media (hover: hover) { .ghostbtn:hover { color: var(--ink); border-color: var(--accent); } }
-.ghostbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .4s var(--ease); }
-.ghostbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .no-js .js-only { display: none; }
 
 /* footer */
 footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
+/* the page ends on its promise, with the price as support */
 .getrow { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 32px; }
 .getrow h2 { margin: 0; font-size: 28px; font-style: italic; font-weight: 700; letter-spacing: -.4px; }
+.getrow h2 em { display: block; }
 .fine { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; color: var(--mute); font-size: 13px; padding-top: 20px; border-top: 1px solid var(--sep); }
 /* wrap between links on narrow screens, never inside one */
 .links { display: flex; flex-wrap: wrap; }
 .links a { white-space: nowrap; padding: 14px 0; margin: -14px 0; }
-.medical { margin: 0; padding-bottom: 20px; max-width: 640px; }
+.langs { margin: -12px 0 24px; color: var(--ink2); font-size: 14px; }
+/* about 70 characters a line */
+.medical { margin: 0; padding-bottom: 20px; max-width: 70ch; }
 @media (hover: hover) { .fine a:hover { color: var(--ink); } }
-.links a + a::before { content: "·"; content: "·" / ""; margin: 0 8px; color: var(--mute); }
+/* escaped, so the dot survives a server that sends this file without a charset */
+.links a + a::before { content: "\00B7"; content: "\00B7" / ""; margin: 0 8px; color: var(--mute); }
 
 /* one soft fade-up per block, once; without JS (no .js class) everything stays visible */
 .js .rv { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease) var(--d, 0ms), transform .7s var(--ease) var(--d, 0ms); }
-/* the hero phone fades in and also opens for full screens */
-.js .rv.reveal { transition: opacity .7s var(--ease) var(--d, 0ms), transform .7s var(--ease) var(--d, 0ms), padding-bottom .7s var(--ease); }
 .rv.in { opacity: 1; transform: none; }
-.heroph { --d: 120ms; }
+.herostage { --d: 120ms; }
 .adv .card:nth-child(2) { --d: 80ms; }
 .adv .card:nth-child(3) { --d: 160ms; }
 .adv .card:nth-child(4) { --d: 240ms; }
 .facts .note { --d: 320ms; }
-.tile:nth-child(2) { --d: 90ms; }
-.tile:nth-child(3) { --d: 180ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .js .rv { opacity: 1; transform: none; }
-  .js .rv, .js .rv.reveal, .reveal, .reveal .shot, .view, .seg button, .ghostbtn, .ghostbtn svg, .more svg, .toplink { transition: none; }
+  .js .rv, .reveal, .reveal .shot, .view, .seg button, .more svg, .toplink { transition: none; }
 }
 
 /* phone width */
@@ -185,7 +192,6 @@ footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
   .heroph { --f: min(230px, 59vw); }
   .heroph .shot { width: var(--f); margin-bottom: calc(var(--f) * -.478); }
   .heroph .shot.back { width: calc(var(--f) * .861); margin: calc(var(--f) * .157) calc(var(--f) * -.391) calc(var(--f) * -.296) 0; }
-  .heroph .more { left: calc(50% + var(--f) * .235); }
   .why { padding: 48px 0; }
   .why .wrap { grid-template-columns: 1fr; gap: 28px; }
   .why h2 { font-size: 30px; }
@@ -194,9 +200,15 @@ footer { border-top: 1px solid var(--sep); padding: 44px 0 28px; }
   .adv .ic { width: 34px; height: 34px; margin-bottom: 10px; }
   .adv strong { font-size: 15px; }
   .adv span { font-size: 13px; }
-  .three { padding: 40px 0; }
-  .three .wrap { grid-template-columns: 1fr; gap: 16px; }
-  .tile .shot { width: 62%; margin-bottom: -29.7%; }
+  .days { padding-top: 48px; }
+  .days h2 { font-size: 30px; }
+  .steps::before { top: 48px; }
+  .step { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 36px 0 0 28px; }
+  .step::before { top: 44px; }
+  .step .txt { padding-bottom: 0; }
+  .step h3 { font-size: 20px; }
+  .step p { font-size: 16px; }
+  .step .phone { --w: min(280px, 100%); }
   .getrow h2 { font-size: 24px; }
   .fine { flex-direction: column; }
   .links { gap: 0 18px; }

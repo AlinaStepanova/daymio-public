@@ -50,55 +50,42 @@ Run: "$HEADLESS" --no-first-run --user-data-dir=<tmp> --allow-file-access-from-f
   function run() {
     var doc = frame.contentDocument;
     var root = doc.documentElement;
-    var seeAll = doc.getElementById('seeAll');
     var heroFrame = doc.querySelector('.hero .reveal');
     var hero = heroFrame.querySelector('.shot');
-    var tileFrames = Array.prototype.slice.call(doc.querySelectorAll('.tile .reveal'));
-    var cardFrame = tileFrames[0];
-    var card = cardFrame.querySelector('.shot');
+    var more = doc.querySelector('.hero .more');
     var isOpen = function (el) { return el.classList.contains('open'); };
-    var openTiles = function () { return tileFrames.filter(isOpen).length; };
-    var tile = doc.querySelector('.tile[data-view]');
-    var monthTab = tile && tile.querySelector('.seg button[data-view="month"]');
-    var yearTab = tile && tile.querySelector('.seg button[data-view="year"]');
-    var viewM = tile && tile.querySelector('.view.m');
-    var viewY = tile && tile.querySelector('.view.y');
-    var label = function () { return seeAll.querySelector('span').textContent; };
-    var more = function (el) { return el.querySelector('.more'); };
-    var cueOpen = function (el) { return more(el).getAttribute('aria-expanded') === 'true'; };
-    var allFrames = [heroFrame].concat(tileFrames);
-    var cuesMatch = function () { return allFrames.every(function (el) { return cueOpen(el) === isOpen(el); }); };
     var attr = function (el, name) { return el.getAttribute(name); };
+    var synced = function () { return (attr(more, 'aria-expanded') === 'true') === isOpen(heroFrame); };
+    var step = doc.querySelector('.step[data-view]');
+    var monthTab = step && step.querySelector('.seg button[data-view="month"]');
+    var yearTab = step && step.querySelector('.seg button[data-view="year"]');
+    var viewM = step && step.querySelector('.view.m');
+    var viewY = step && step.querySelector('.view.y');
 
     var checks = [
-      function () { return root.classList.contains('js') && tileFrames.length === 3 && openTiles() === 0 && !isOpen(heroFrame) && attr(seeAll, 'aria-expanded') === 'false' && label() === 'Show full screens'; },
-      // every frame has its own round button: a real, focusable button that names its screen and controls its frame
+      // three steps, each with its screen; the old tiles and their button are gone
       function () {
-        return allFrames.every(function (el) {
-          var cue = more(el);
-          return cue && cue.tagName === 'BUTTON' && cue.tabIndex === 0 && attr(cue, 'aria-controls') === el.id && attr(cue, 'aria-expanded') === 'false' &&
-            /^Show the whole \S/.test(attr(cue, 'aria-label'));
-        });
+        return root.classList.contains('js') && doc.querySelectorAll('.steps > .step').length === 3 &&
+          doc.querySelectorAll('.step .phone .shot').length === 3 && !doc.getElementById('seeAll') && !doc.querySelector('.tile');
       },
-      // the button opens and closes the three tiles, never the hero
-      function () { seeAll.click(); return openTiles() === 3 && !isOpen(heroFrame) && attr(seeAll, 'aria-expanded') === 'true' && label() === 'Show less' && cuesMatch(); },
-      function () { seeAll.click(); return openTiles() === 0 && attr(seeAll, 'aria-expanded') === 'false' && label() === 'Show full screens' && cuesMatch(); },
-      // a frame's own button opens and closes only that frame, and says so
-      function () { more(heroFrame).click(); return isOpen(heroFrame) && openTiles() === 0 && cuesMatch() && /^Show less of the /.test(attr(more(heroFrame), 'aria-label')); },
-      function () { more(heroFrame).click(); more(cardFrame).click(); return !isOpen(heroFrame) && isOpen(cardFrame) && openTiles() === 1 && cuesMatch(); },
-      function () { more(cardFrame).click(); return openTiles() === 0 && cuesMatch(); },
-      // a tap on a screenshot opens only its own frame
-      function () { hero.click(); return isOpen(heroFrame) && openTiles() === 0 && attr(seeAll, 'aria-expanded') === 'false'; },
-      function () { card.click(); return isOpen(cardFrame) && openTiles() === 1 && isOpen(heroFrame) && attr(seeAll, 'aria-expanded') === 'false' && cuesMatch(); },
-      function () { card.click(); hero.click(); return openTiles() === 0 && !isOpen(heroFrame) && cuesMatch(); },
+      // the hero gets one real, focusable button that names its screens and controls its frame
+      function () {
+        return more && more.tagName === 'BUTTON' && more.tabIndex === 0 && attr(more, 'aria-controls') === heroFrame.id &&
+          !isOpen(heroFrame) && attr(more, 'aria-expanded') === 'false' && attr(more, 'aria-label') === 'Show the whole calendar screens';
+      },
+      function () { more.click(); return isOpen(heroFrame) && synced() && attr(more, 'aria-label') === 'Show less of the calendar screens'; },
+      function () { more.click(); return !isOpen(heroFrame) && synced(); },
+      // a tap on a phone does the same, and the button follows
+      function () { hero.click(); return isOpen(heroFrame) && synced(); },
+      function () { hero.click(); return !isOpen(heroFrame) && synced(); },
       function () {
         yearTab.click();
-        return attr(tile, 'data-view') === 'year' && attr(yearTab, 'aria-pressed') === 'true' && attr(monthTab, 'aria-pressed') === 'false' &&
+        return attr(step, 'data-view') === 'year' && attr(yearTab, 'aria-pressed') === 'true' && attr(monthTab, 'aria-pressed') === 'false' &&
           attr(viewY, 'aria-hidden') === 'false' && attr(viewM, 'aria-hidden') === 'true';
       },
       function () {
         monthTab.click();
-        return attr(tile, 'data-view') === 'month' && attr(monthTab, 'aria-pressed') === 'true' && attr(yearTab, 'aria-pressed') === 'false' &&
+        return attr(step, 'data-view') === 'month' && attr(monthTab, 'aria-pressed') === 'true' && attr(yearTab, 'aria-pressed') === 'false' &&
           attr(viewM, 'aria-hidden') === 'false' && attr(viewY, 'aria-hidden') === 'true';
       },
       // The observer must have revealed the hero but left the last block (far below the fold) alone.

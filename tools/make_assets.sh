@@ -24,6 +24,11 @@ subset_font Regular inter-400
 subset_font SemiBold inter-600
 subset_font Bold inter-700
 subset_font BoldItalic inter-700-italic
+# Cyrillic, Regular only (the language names); browsers download it only for pages that show Cyrillic
+"$VENV/bin/pyftsubset" "$APP/assets/fonts/Inter/static/Inter_18pt-Regular.ttf" \
+  --flavor=woff2 --layout-features='kern,liga,calt' \
+  --unicodes='U+0400-045F,U+0490-0491' \
+  --output-file="$SITE/assets/fonts/inter-400-cyrillic.woff2"
 cp "$APP/assets/fonts/Inter/OFL.txt" "$SITE/assets/fonts/OFL.txt"
 
 # 520 px wide is 2x the largest display width of the phone mockups

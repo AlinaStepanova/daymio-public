@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/inter-700-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=2">
-  <script src="assets/site.js?v=2" defer onerror="document.documentElement.classList.replace('js','no-js')"></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/site.js?v=3" defer onerror="document.documentElement.classList.replace('js','no-js')"></script>
 </head>
 <body>
   <header class="top">
@@ -42,9 +42,11 @@
             <a class="badge gp" href="https://play.google.com/store/apps/details?id=com.avs.daymio"><img src="assets/badges/google-play.png" width="168" height="65" alt="Get it on Google Play"></a>
           </div>
         </div>
-        <div class="heroph rv reveal" id="screen-hero" data-name="calendar screens">
-          <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/year.webp"><img src="assets/img/screens/light/year.webp" width="520" height="1131" alt="Daymio's year calendar with period days marked" fetchpriority="high" decoding="async"></picture></div>
-          <div class="shot back"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/month.webp"><img src="assets/img/screens/light/month.webp" width="520" height="1131" alt="The same calendar as a single month" decoding="async"></picture></div>
+        <div class="herostage rv">
+          <div class="heroph reveal" id="screen-hero" data-name="calendar screens">
+            <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/year.webp"><img src="assets/img/screens/light/year.webp" width="520" height="1131" alt="Daymio's year calendar with period days marked" fetchpriority="high" decoding="async"></picture></div>
+            <div class="shot back"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/month.webp"><img src="assets/img/screens/light/month.webp" width="520" height="1131" alt="The same calendar as a single month" decoding="async"></picture></div>
+          </div>
         </div>
       </div>
     </section>
@@ -69,46 +71,61 @@
       </div>
     </section>
 
-    <section class="three">
+    <section class="days" aria-labelledby="days-title">
       <div class="wrap">
-        <div class="tile rv">
-          <div class="txt"><h2>Log a day in seconds</h2><p>Flow, symptoms and a private note. That's it.</p></div>
-          <div class="frame reveal" id="screen-log" data-name="logging screen">
-            <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/log.webp"><img src="assets/img/screens/light/log.webp" width="520" height="1131" alt="Logging a day: flow, symptoms and a note" loading="lazy" decoding="async"></picture></div>
-          </div>
-        </div>
-        <div class="tile rv" data-view="month">
-          <div class="txt">
-            <h2>Spot your patterns</h2><p>Monthly and yearly statistics, made from your own records.</p>
-            <div class="seg js-only" role="group" aria-label="Statistics period"><button data-view="month" aria-pressed="true">Month</button><button data-view="year" aria-pressed="false">Year</button></div>
-          </div>
-          <div class="frame reveal" id="screen-stats" data-name="statistics screen">
-            <div class="shot">
+        <h2 id="days-title" class="rv">A day, a month, <em>a year.</em></h2>
+        <ol class="steps">
+          <li class="step rv">
+            <div class="txt">
+              <h3>Log a day in seconds</h3>
+              <p>A private note, flow and symptoms. That's it.</p>
+              <ul class="details">
+                <li>Flow: spotting, light, medium or heavy</li>
+                <li>14 common symptoms, plus up to 20 of your own</li>
+              </ul>
+            </div>
+            <div class="phone"><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/log.webp"><img src="assets/img/screens/light/log.webp" width="520" height="1131" alt="Logging a day: a note, flow and symptoms" loading="lazy" decoding="async"></picture></div></div>
+          </li>
+          <li class="step rv" data-view="month">
+            <div class="txt">
+              <h3>Spot your patterns</h3>
+              <p>Monthly and yearly statistics, made from your own records.</p>
+              <ul class="details">
+                <li>Period days and how your flow was spread</li>
+                <li>Your most frequent symptoms, and which ones tend to come together</li>
+              </ul>
+              <div class="seg js-only" role="group" aria-label="Statistics period"><button data-view="month" aria-pressed="true">Month</button><button data-view="year" aria-pressed="false">Year</button></div>
+            </div>
+            <div class="phone"><div class="shot">
               <div class="view m" aria-hidden="false"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/month-stats.webp"><img src="assets/img/screens/light/month-stats.webp" width="520" height="1131" alt="Monthly statistics" loading="lazy" decoding="async"></picture></div>
               <div class="view y" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/year-stats.webp"><img src="assets/img/screens/light/year-stats.webp" width="520" height="1131" alt="Yearly statistics" loading="lazy" decoding="async"></picture></div>
+            </div></div>
+          </li>
+          <li class="step rv">
+            <div class="txt">
+              <h3>Keep a cycle diary</h3>
+              <p>Every note in one quiet timeline, filtered by year.</p>
+              <ul class="details">
+                <li>Export everything as a CSV whenever you like</li>
+              </ul>
             </div>
-          </div>
-        </div>
-        <div class="tile rv">
-          <div class="txt"><h2>Keep a cycle diary</h2><p>Every note in one quiet timeline, filtered by year.</p></div>
-          <div class="frame reveal" id="screen-notes" data-name="notes screen">
-            <div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/notes.webp"><img src="assets/img/screens/light/notes.webp" width="520" height="1131" alt="All notes in one timeline" loading="lazy" decoding="async"></picture></div>
-          </div>
-        </div>
+            <div class="phone"><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/screens/dark/notes.webp"><img src="assets/img/screens/light/notes.webp" width="520" height="1131" alt="All notes in one timeline" loading="lazy" decoding="async"></picture></div></div>
+          </li>
+        </ol>
       </div>
-      <div class="seeall"><button id="seeAll" class="ghostbtn js-only" aria-expanded="false" aria-controls="screen-log screen-stats screen-notes"><span>Show full screens</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
     </section>
   </main>
 
   <footer id="get">
     <div class="wrap">
       <div class="getrow">
-        <h2>Free on iPhone and Android.</h2>
+        <h2>Stays on your phone. <em>Free on iPhone and Android.</em></h2>
         <div class="badges">
           <a class="badge" href="https://apps.apple.com/app/id6814633025"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badges/app-store-white.svg"><img src="assets/badges/app-store-black.svg" width="132" height="44" alt="Download on the App Store"></picture></a>
           <a class="badge gp" href="https://play.google.com/store/apps/details?id=com.avs.daymio"><img src="assets/badges/google-play.png" width="168" height="65" alt="Get it on Google Play"></a>
         </div>
       </div>
+      <p class="langs">In English, <span lang="de">Deutsch</span>, <span lang="es">Español</span>, <span lang="ru">Русский</span> and <span lang="uk">Українська</span>.</p>
       <p class="medical">Daymio is not a medical device or a contraceptive. It does not diagnose, treat or prevent any medical condition and does not provide medical advice. Please consult a healthcare professional for any health concerns.</p>
       <div class="fine">
         <span>© 2026 Alina Stepanova</span>
