@@ -16,29 +16,18 @@
     blocks.forEach(function (block) { block.classList.add('in'); });
   }
 
-  // Full screens. Every cropped frame gets a round button at its crop edge that opens or closes
-  // just that frame (by pointer or keyboard); tapping the screenshot does the same. The button
-  // under the tiles opens or closes the three tiles at once.
-  var seeAll = document.getElementById('seeAll');
-  var frames = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-  var tileFrames = frames.filter(function (frame) { return frame.closest('.tile'); });
+  // Full screens. The hero phones are cropped: a round button on the crop edge, outside the clipped
+  // frame, opens or closes them (by pointer or keyboard), and so does a tap on a phone.
   var chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
   function setOpen(frame, open) {
     frame.classList.toggle('open', open);
-    var more = frame.querySelector('.more');
+    var more = frame.parentNode.querySelector('.more');
     var name = frame.getAttribute('data-name') || 'screen';
     more.setAttribute('aria-expanded', String(open));
     more.setAttribute('aria-label', (open ? 'Show less of the ' : 'Show the whole ') + name);
   }
-  function syncButton() {
-    if (!seeAll) return;
-    var open = tileFrames.length > 0 && tileFrames.every(function (frame) { return frame.classList.contains('open'); });
-    seeAll.setAttribute('aria-expanded', String(open));
-    seeAll.querySelector('span').textContent = open ? 'Show less' : 'Show full screens';
-  }
-  // While the screens above or around a control grow or shrink, scroll by the same amount, so the
-  // control stays under the finger and the reader keeps their place.
+  // While the phones grow or shrink, scroll by the same amount, so the button stays under the finger.
   function holdPlace(control) {
     var top = control.getBoundingClientRect().top;
     var until = Date.now() + 900;
@@ -49,34 +38,24 @@
     })();
   }
 
-  frames.forEach(function (frame) {
+  document.querySelectorAll('.reveal').forEach(function (frame) {
     var more = document.createElement('button');
     more.type = 'button';
     more.className = 'more';
     more.setAttribute('aria-controls', frame.id);
     more.innerHTML = chevron;
-    frame.appendChild(more);
+    frame.parentNode.appendChild(more);
     setOpen(frame, false);
     more.addEventListener('click', function () {
       holdPlace(more);
       setOpen(frame, !frame.classList.contains('open'));
-      syncButton();
     });
     frame.querySelectorAll('.shot').forEach(function (shot) {
-      shot.addEventListener('click', function () {
-        setOpen(frame, !frame.classList.contains('open'));
-        syncButton();
-      });
+      shot.addEventListener('click', function () { setOpen(frame, !frame.classList.contains('open')); });
     });
   });
-  if (seeAll) seeAll.addEventListener('click', function () {
-    var open = seeAll.getAttribute('aria-expanded') !== 'true';
-    holdPlace(seeAll);
-    tileFrames.forEach(function (frame) { setOpen(frame, open); });
-    syncButton();
-  });
 
-  // Month / Year switch inside a card.
+  // Month / Year switch beside the statistics screen.
   document.querySelectorAll('.seg').forEach(function (segment) {
     var card = segment.closest('[data-view]');
     var tabs = segment.querySelectorAll('button');
