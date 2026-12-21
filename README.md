@@ -8,7 +8,7 @@ Public web pages for the [Daymio](https://github.com/AlinaStepanova/Daymio) peri
 - `/delete-data/` — how to delete your data
 - `/impressum/` — legal notice
 
-Plain static HTML, no build step. The home page is styled by `assets/site.css`; the other pages keep their own styles. Both follow the visitor's light or dark setting via `prefers-color-scheme`.
+Plain static HTML, no build step. The home page is styled by `assets/site.css`; the other pages share `privacy/styles.css`, which uses the same fonts and colours. Both follow the visitor's light or dark setting via `prefers-color-scheme`.
 
 ## assets/
 

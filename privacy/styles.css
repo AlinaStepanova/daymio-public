@@ -1,4 +1,23 @@
-/* Daymio privacy policy — plain, readable document styling. */
+/* Daymio's document pages (privacy policy, what's new, delete data, Impressum):
+   the home page's look (Inter, blush paper, plum ink, one rose accent) in a reading column.
+   Follows the visitor's light or dark setting, like the home page and the app. */
+
+@font-face { font-family: Inter; src: url(../assets/fonts/inter-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url(../assets/fonts/inter-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url(../assets/fonts/inter-700.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: Inter; src: url(../assets/fonts/inter-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #FBF7F5; --card: #FFFFFF; --line: #EBD3DA; --sep: #F0E4E7;
+  --ink: #2D1B22; --ink2: #7A5A63; --mute: #7D6A73; --accent: #BF486D;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171114; --card: #261C21; --line: #4D3940; --sep: #241A1F;
+    --ink: #F7EBEF; --ink2: #D1BDC4; --mute: #9C8A91; --accent: #EA7FA2;
+  }
+}
 
 * {
   margin: 0;
@@ -6,43 +25,68 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 640px of text: about 75 characters per line */
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  background: #ffffff;
-  color: #111111;
+  font-family: Inter, -apple-system, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
   line-height: 1.65;
   font-size: 17px;
-  max-width: 720px;
+  max-width: 688px;
   margin: 0 auto;
-  padding: 48px 24px 64px;
+  padding: 0 24px 64px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 header {
   margin-bottom: 40px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--sep);
 }
 
-.app-name {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #666666;
-  margin-bottom: 8px;
+/* the same mark and wordmark as the home page, and the way back to it */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 64px;
+  margin-bottom: 20px;
+  font-size: 19px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo svg {
+  width: 15px;
+  height: 19px;
+  flex: none;
+  color: var(--accent);
 }
 
 h1 {
-  font-size: 32px;
+  font-size: 40px;
+  line-height: 1.08;
   font-weight: 700;
-  letter-spacing: -0.3px;
-  margin-bottom: 8px;
+  font-style: italic;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+  text-wrap: balance;
 }
 
 .effective {
   font-size: 14px;
-  color: #666666;
+  color: var(--mute);
 }
 
 section {
@@ -50,13 +94,28 @@ section {
 }
 
 h2 {
-  font-size: 20px;
-  font-weight: 650;
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.2px;
   margin-bottom: 12px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 20px 0 8px;
 }
 
 p {
   margin-bottom: 12px;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 ul,
@@ -69,79 +128,73 @@ li {
   margin-bottom: 6px;
 }
 
+li::marker {
+  color: var(--accent);
+}
+
 li > ul {
   margin: 6px 0 0 0;
 }
 
 a {
-  color: #111111;
+  color: inherit;
   text-decoration: underline;
+  text-decoration-color: var(--accent);
   text-underline-offset: 3px;
 }
 
-a:hover {
-  color: #555555;
+@media (hover: hover) {
+  a:hover {
+    color: var(--accent);
+  }
 }
 
+/* Inter ships only a bold italic here, so emphasis (the Impressum's English translations)
+   is set upright in the secondary colour instead of turning into a heading look-alike */
+em {
+  font-style: normal;
+  color: var(--ink2);
+}
+
+/* addresses and contact details: a flat card, like the home page's cards */
 .contact-block {
-  border-left: 3px solid #dddddd;
-  padding: 4px 0 4px 16px;
-  color: #333333;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
 }
 
 footer {
   margin-top: 48px;
   padding-top: 24px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--sep);
   font-size: 14px;
-  color: #666666;
+  color: var(--mute);
 }
 
 footer p {
   margin-bottom: 4px;
 }
 
+footer a {
+  color: var(--ink2);
+}
+
 @media (max-width: 560px) {
   body {
     font-size: 16px;
-    padding: 32px 20px 48px;
+    padding: 0 20px 48px;
+  }
+
+  .logo {
+    margin-bottom: 12px;
   }
 
   h1 {
-    font-size: 27px;
-  }
-}
-
-/* Dark theme: rendered automatically when the OS (and, in the common
-   "system" case, the app) is in dark mode. Single source of truth — the
-   document text is identical, only colors change. */
-@media (prefers-color-scheme: dark) {
-  body {
-    background: #16151a;
-    color: #e7e5ea;
+    font-size: 32px;
   }
 
-  header,
-  footer {
-    border-color: #2e2c34;
-  }
-
-  .app-name,
-  .effective,
-  footer {
-    color: #9b98a3;
-  }
-
-  a {
-    color: #f0eef4;
-  }
-
-  a:hover {
-    color: #b9b6c2;
-  }
-
-  .contact-block {
-    border-left-color: #3a3742;
-    color: #cbc8d2;
+  h2 {
+    font-size: 19px;
   }
 }
