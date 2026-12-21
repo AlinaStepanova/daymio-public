@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Privacy Policy for Daymio — the private, on-device period tracking app. Your health data never leaves your device.">
   <title>Privacy Policy — Daymio</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
   <header>
-    <p class="app-name">Daymio</p>
+    <a class="logo" href="../"><svg viewBox="4 2 16 20" aria-hidden="true"><path fill="currentColor" d="M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2C20,10.48 17.33,6.55 12,2z"/></svg>Daymio</a>
     <h1>Privacy Policy</h1>
-    <p class="effective">Effective date: December 7, 2026</p>
+    <p class="effective">Effective date: December 21, 2026</p>
   </header>
 
   <main>
@@ -22,8 +22,8 @@
       <ul>
         <li><strong>Everything you record stays on your device.</strong> Daymio has no servers and no cloud.</li>
         <li><strong>No account is required.</strong> No email address, name, or phone number is ever requested.</li>
-        <li><strong>No trackers.</strong> No analytics, no advertising, and nothing you record is ever shared. Buying Premium involves only anonymous purchase data (see section 6).</li>
-        <li><strong>You can delete everything at any time</strong> from Settings, or by uninstalling the app. We can also delete the anonymous purchase record on request.</li>
+        <li><strong>No trackers.</strong> No analytics, no advertising, and nothing you record is ever shared. In-app purchases are currently paused, so the app makes no network requests of its own (see section 6).</li>
+        <li><strong>You can delete everything at any time</strong> from Settings, or by uninstalling the app. If you bought Premium in an earlier version, we can also delete its anonymous purchase record on request.</li>
       </ul>
     </section>
 
@@ -38,7 +38,7 @@
         Deutschland<br>
         Email: <a href="mailto:alina.stepanova.work@gmail.com">alina.stepanova.work@gmail.com</a>
       </p>
-      <p>For the purposes of the EU General Data Protection Regulation (GDPR), the developer named above is the data controller. That said, as this policy explains, Daymio is designed so that we never receive or process your personal data in the first place. The only exception is the anonymous purchase data described in section 6, which is processed by our purchase service provider.</p>
+      <p>For the purposes of the EU General Data Protection Regulation (GDPR), the developer named above is the data controller. That said, as this policy explains, Daymio is designed so that we never receive or process your personal data in the first place. The only exception is the anonymous purchase data described in section 6, which our purchase service provider processes while in-app purchases are offered.</p>
     </section>
 
     <section id="data-we-store">
@@ -63,7 +63,7 @@
         <li>show advertising or embed advertising SDKs,</li>
         <li>use cookies or similar tracking technologies,</li>
         <li>collect your location, contacts, photos, or other personal data stored on your device,</li>
-        <li>sell any data, or share it with third parties — except the anonymous purchase data our purchase service provider needs to verify Premium (see section 6).</li>
+        <li>sell any data, or share it with third parties. The only exception applies while in-app purchases are offered: our purchase service provider then receives the anonymous purchase data it needs to verify Premium (see section 6).</li>
       </ul>
     </section>
 
@@ -82,9 +82,10 @@
 
     <section id="purchases">
       <h2>6. Purchases</h2>
-      <p>Daymio offers optional premium features via in-app purchase. Payments are processed entirely by Apple's App Store or Google Play under their own terms and privacy policies. We never see your payment details.</p>
-      <p>To recognize whether premium is unlocked, the app validates purchases using RevenueCat, a purchase-management service. This involves an anonymous, randomly generated identifier and purchase receipt data from the store (details below) — never your identity or anything you record in the app. You can read more in <a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat's privacy policy</a>.</p>
-      <p><strong>When RevenueCat is contacted.</strong> RevenueCat (RevenueCat, Inc.) is our purchase service provider and processes this data on our behalf (as a data processor). The app connects to RevenueCat each time it starts, to check whether Premium is unlocked, and when you open the Premium screen or restore a purchase.</p>
+      <p><strong>Purchases are paused.</strong> Since version 1.0.4, every feature that used to be part of Premium is free for everyone, and the app offers no in-app purchase. The purchase software described below is still included in the app but is not started, so the app does not contact RevenueCat or any other server. If purchases return in a later version, we will update this policy first.</p>
+      <p>When purchases are offered, payments are processed entirely by Apple's App Store or Google Play under their own terms and privacy policies. We never see your payment details.</p>
+      <p>To recognize whether premium is unlocked, the app then validates purchases using RevenueCat, a purchase-management service. This involves an anonymous, randomly generated identifier and purchase receipt data from the store (details below) — never your identity or anything you record in the app. You can read more in <a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat's privacy policy</a>.</p>
+      <p><strong>When RevenueCat is contacted.</strong> RevenueCat (RevenueCat, Inc.) is our purchase service provider and processes this data on our behalf (as a data processor). While purchases are offered, the app connects to RevenueCat each time it starts, to check whether Premium is unlocked, and when you open the Premium screen or restore a purchase. Versions before 1.0.4 did this; the current version does not.</p>
       <p><strong>What RevenueCat receives.</strong> When the app contacts RevenueCat, RevenueCat receives:</p>
       <ul>
         <li>an anonymous, randomly generated app user ID — no name, no email address, no account,</li>
