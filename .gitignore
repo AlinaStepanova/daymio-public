@@ -1,2 +1,7 @@
 .DS_Store
 __pycache__/
+.claude/
+# Design-tool notes kept on this machine only: GitHub Pages serves every committed file
+PRODUCT.md
+DESIGN.md
+.impeccable/
