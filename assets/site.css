@@ -64,8 +64,8 @@ h1, h2, h3 { text-wrap: balance; }
 .badge, .badge picture, .badge img { display: block; }
 /* trim the transparent padding built into Google's artwork so both badges line up at 44 px */
 .badge.gp img { margin: calc(65px * -41 / 250); }
-/* clipped at the top and bottom only, so the shadows of the two phones are not cut at the sides; older browsers keep hidden */
-.heroph { overflow: hidden; overflow: visible clip; display: flex; justify-content: center; align-items: flex-start; }
+/* the two hero phones, cut at the hero's bottom edge (see the clip rule after the timeline) */
+.heroph { overflow: hidden; display: flex; justify-content: center; align-items: flex-start; }
 
 /* phone screenshot: rounded top, rises out of the bottom edge of its block, ~78% visible */
 .shot { position: relative; overflow: hidden; aspect-ratio: 1206 / 2622; border-radius: 14% 14% 0 0 / 6.4% 6.4% 0 0; box-shadow: var(--shadow); flex: none; }
@@ -112,9 +112,15 @@ h1, h2, h3 { text-wrap: balance; }
 .details { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--sep); }
 .details li { padding: 10px 0; border-bottom: 1px solid var(--sep); color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
 .step .seg { margin-top: 18px; }
-/* the phone rises out of the step's bottom line, about two thirds of the screen showing; clipped top and bottom only, so its shadow shows at the sides */
-.step .phone { --w: 300px; align-self: end; display: flex; justify-content: center; overflow: hidden; overflow: visible clip; }
+/* the phone rises out of the step's bottom line, about two thirds of the screen showing */
+.step .phone { --w: 300px; align-self: end; display: flex; justify-content: center; overflow: hidden; }
 .step .shot { width: var(--w); margin-bottom: calc(var(--w) * -.72); }
+/* Phones are cut only at the bottom edge they rise out of. clip-path, not overflow, so their shadow and
+   (in dark mode) their pink glow fade out naturally above and beside them instead of stopping at a hard line.
+   Browsers without clip-path keep overflow: hidden. */
+@supports (clip-path: inset(0 0 0 0)) {
+  .heroph, .step .phone { overflow: visible; clip-path: inset(-100px -100px 0 -100px); }
+}
 
 /* Month / Year switch: secondary, small text tabs */
 .seg { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; }
